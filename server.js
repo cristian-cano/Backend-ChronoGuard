@@ -99,13 +99,8 @@ connectDb().then(() => {
     }
 
     // Iniciar el servidor en puerto 3000
-    const PORT = 3000;
-    const HOST = process.env.API_HOST || '10.1.195.173'; // <- escucha en la IP del PC/lan
-    app.listen(PORT, HOST, () => {
-      console.log(`API escuchando en http://${HOST}:${PORT}  — accesible desde la LAN en http://${HOST}:${PORT}`);
-    });
-  })();
-});
+   const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => console.log("Servidor corriendo en puerto", PORT));
 
 // ---------- Helpers para Horarios ----------
 const VALID_DIAS = ['Lunes','Martes','Miercoles','Jueves','Viernes','Sabado','Domingo'];
@@ -1962,4 +1957,5 @@ app.delete('/permisos/:id', async (req, res) => {
     res.status(500).json({ error: 'Error al eliminar permiso' });
   }
 });
+
 
